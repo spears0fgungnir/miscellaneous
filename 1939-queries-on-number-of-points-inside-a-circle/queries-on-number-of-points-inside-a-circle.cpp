@@ -1,7 +1,8 @@
 class Solution {
 public:
     vector<int> countPoints(vector<vector<int>>& points, vector<vector<int>>& queries) {
-	vector<int> ans;
+	vector<int> ans(queries.size());
+	int i = 0;
 	for (auto& circle: queries) {
 		int x = circle[0];
 		int y = circle[1];
@@ -13,7 +14,7 @@ public:
 			if (a*a + b*b <= r*r)
 				cunt++;
 		}
-		ans.push_back(cunt);
+		ans[i++]=cunt;
 	}
 	return ans;
     }	
